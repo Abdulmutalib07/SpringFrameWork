@@ -6,7 +6,8 @@
 </head>
 <body>
 <h1>Contact List</h1>
-<table>
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
     <tr>
         <th>ID</th>
         <th>First Name</th>
@@ -15,6 +16,8 @@
         <th>Phone</th>
         <th>Actions</th>
     </tr>
+    </thead>
+    <tbody>
     <tr th:each="contact : ${contacts}">
         <td th:text="${contact.id}"></td>
         <td th:text="${contact.firstName}"></td>
@@ -22,11 +25,14 @@
         <td th:text="${contact.email}"></td>
         <td th:text="${contact.phone}"></td>
         <td>
-            <a th:href="@{/contacts/edit/{id}(id=${contact.id})}">Edit</a>
-            <a th:href="@{/contacts/delete/{id}(id=${contact.id})}">Delete</a>
+            <a th:href="@{/contacts/edit/{id}(id=${contact.id})}">Edit</a> |
+            <a th:href="@{/contacts/delete/{id}(id=${contact.id})}" 
+               onclick="return confirm('Are you sure you want to delete this contact?')">Delete</a>
         </td>
     </tr>
+    </tbody>
 </table>
-<a href="/contacts/add">Add Contact</a>
+<br>
+<a href="/contacts/add">Add New Contact</a>
 </body>
 </html>
